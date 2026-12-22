@@ -11,8 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../src/styles.css?v=classes-1" />
   <link rel="stylesheet" href="../src/footer.css">
-  <link rel="stylesheet" href="../src/directory.css?v=2">
-  <script type="module" src="../src/directory.js"></script>
+  <link rel="stylesheet" href="../src/directory.css?v=4b">
+  <script type="module" src="../src/directory.js?v=4b"></script>
 </head>
 <body data-brand-logo-src="../public/media/brand/xdaw-logo.webp">
   <a class="skip" href="#contenido">Ir al contenido</a>
@@ -32,6 +32,19 @@
     <section class="directory section" id="clases" aria-labelledby="directory-title">
       <a class="back-home" href="../">← Volver al inicio</a>
       <h1 id="directory-title">ENCUENTRA <span>TU CLASE</span></h1>
+      <nav class="directory-links" aria-label="Explorar"><a href="#agenda">Próximas clases</a><a href="#instructores">Instructores ↓</a></nav>
+      <section id="agenda" aria-labelledby="schedule-title">
+        <h2 id="schedule-title">PRÓXIMAS <span>CLASES</span></h2>
+        <p>Horarios de Santiago de Chile · Precios en CLP</p>
+        <form class="schedule-filters" role="search" aria-label="Filtrar clases">
+          <label>Instructor<input type="search" name="teacher" placeholder="Nombre"></label>
+          <label>Ubicación<input type="search" name="place" placeholder="Lugar u online"></label>
+          <label>Fecha<input type="date" name="day"></label>
+          <button type="reset">Limpiar filtros</button>
+        </form>
+        <div id="schedule"></div>
+      </section>
+      <h2 id="instructores">INSTRUCTORES <span>XDAW</span></h2>
       <label for="class-search">Busca por nombre, ciudad, región o especialidad</label>
       <input type="search" id="class-search" placeholder="Ej. Valparaíso" autocomplete="off">
       <p id="class-status" role="status">Cargando instructores…</p>

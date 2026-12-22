@@ -1,0 +1,142 @@
+const endpoint = 'https://portal-xdaw.vercel.app/api/clases';
+const timeZone = 'America/Santiago';
+const dayKey = new Intl.DateTimeFormat('sv-SE', { timeZone, dateStyle: 'short' });
+const dayLabel = new Intl.DateTimeFormat('es-CL', { timeZone, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+const clock = new Intl.DateTimeFormat('es-CL', { timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+const pesos = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP' });
+const fold = value => value.trim().toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+
+function node(tag, text, className) {
+  const item = document.createElement(tag);
+  item.textContent = text;
+  if (className) item.className = className;
+  return item;
+}
+
+function classCard(row, showProfile) {
+  const start = new Date(row.starts_at);
+  const end = new Date(start.getTime() + row.duration_minutes * 60000);
+  const price = row.price_clp == null ? 'Precio sin informar' : row.price_clp === 0 ? 'Gratis' : pesos.format(row.price_clp);
+  const card = document.createElement('article');
+  const date = node('time', dayLabel.format(start));
+  date.dateTime = row.starts_at;
+  card.append(date, node('h3', row.title));
+  if (showProfile) {
+    const teacher = node('button', row.instructor_name + ' ↗');
+    teacher.setAttribute('aria-haspopup', 'dialog');
+    teacher.onclick = () => showProfile(row.public_id);
+    card.append(teacher);
+  }
+  if (row.description) card.append(node('p', row.description));
+  const nextDay = dayKey.format(start) !== dayKey.format(end) ? ' (+1 día)' : '';
+  card.append(
+    node('p', clock.format(start) + ' – ' + clock.format(end) + nextDay + ' · ' + row.duration_minutes + ' min'),
+    node('p', row.modality === 'online' ? 'Online' : 'Presencial · ' + row.location)
+  );
+  const footer = node('div', '', 'schedule-meta');
+  const seats = row.available === 0 ? 'Sin cupos' : row.available === 1 ? '1 cupo disponible' : row.available + ' cupos disponibles';
+  footer.append(node('strong', price), node('span', seats));
+  card.append(footer);
+  return card;
+}
+
+export function mountSchedule(root, { profile, signal, filters, showProfile }) {
+  const status = node('p', 'Cargando clases…');
+  status.setAttribute('role', 'status');
+  const list = node('div', '', 'schedule-list');
+  const more = node('button', 'Mostrar más clases', 'button');
+  const retry = node('button', 'Reintentar', 'button');
+  more.hidden = retry.hidden = true;
+  root.replaceChildren(status, list, more, retry);
+  let rows = [];
+  let limit = 6;
+  let ready = false;
+  let loading = false;
+  let expiry;
+
+  function render() {
+    if (!ready) return;
+    clearTimeout(expiry);
+    const now = Date.now();
+    rows = rows.filter(row => Date.parse(row.starts_at) > now);
+    if (rows.length) {
+      expiry = setTimeout(render, Math.min(2147483647, Date.parse(rows[0].starts_at) - now + 1));
+    }
+    const query = filters ? new FormData(filters) : null;
+    const teacher = fold(query?.get('teacher') || '');
+    const place = fold(query?.get('place') || '');
+    const day = query?.get('day');
+    const matches = rows.filter(row =>
+      fold(row.instructor_name).includes(teacher) &&
+      fold(row.location + ' ' + row.modality).includes(place) &&
+      (!day || dayKey.format(new Date(row.starts_at)) === day)
+    );
+    status.textContent = !rows.length ? 'No hay próximas clases publicadas.'
+      : !matches.length ? 'Sin coincidencias. Prueba otra fecha o ubicación.'
+      : matches.length === 1 ? '1 clase' : matches.length + ' clases';
+    list.replaceChildren(...matches.slice(0, limit).map(row => classCard(row, showProfile)));
+    more.hidden = matches.length <= limit;
+  }
+
+  async function refresh() {
+    if (loading || signal?.aborted) return;
+    loading = true;
+    retry.hidden = true;
+    if (!ready) status.textContent = 'Cargando clases…';
+    const result = new Map();
+    try {
+      for (let offset = 0; ; offset += 100) {
+        const url = new URL(endpoint);
+        if (profile) url.searchParams.set('public_id', profile);
+        if (offset) url.searchParams.set('offset', offset);
+        const timeout = AbortSignal.timeout(15000);
+        const response = await fetch(url, {
+          credentials: 'omit', cache: 'no-store',
+          signal: signal ? AbortSignal.any([signal, timeout]) : timeout
+        });
+        if (!response.ok) throw new Error('Servicio no disponible');
+        const page = await response.json();
+        if (!Array.isArray(page)) throw new Error('Respuesta inválida');
+        const previous = result.size;
+        for (const row of page) {
+          if (row.id && row.public_id && (!profile || row.public_id === profile)) result.set(row.id, row);
+        }
+        if (page.length < 100) break;
+        if (result.size === previous) throw new Error('Página repetida');
+      }
+      if (signal?.aborted) return;
+      const updated = [...result.values()];
+      // Preserve keyboard focus and scroll position when polling returns the same classes.
+      if (ready && JSON.stringify(updated) === JSON.stringify(rows)) return;
+      rows = updated;
+      ready = true;
+      render();
+    } catch {
+      if (signal?.aborted) return;
+      ready = false;
+      list.replaceChildren();
+      more.hidden = true;
+      retry.hidden = false;
+      status.textContent = 'No pudimos actualizar las clases. Inténtalo de nuevo.';
+    } finally {
+      loading = false;
+    }
+  }
+
+  function filter() {
+    limit = 6;
+    render();
+  }
+  filters?.addEventListener('input', filter);
+  filters?.addEventListener('reset', () => queueMicrotask(filter));
+  filters?.addEventListener('submit', event => event.preventDefault());
+  more.onclick = () => { limit += 6; render(); };
+  retry.onclick = refresh;
+  const timer = setInterval(() => { if (!document.hidden) refresh(); }, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); }, { signal });
+  signal?.addEventListener('abort', () => {
+    clearInterval(timer);
+    clearTimeout(expiry);
+  }, { once: true });
+  refresh();
+}

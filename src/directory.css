@@ -36,3 +36,46 @@
 .back-home:hover { color:var(--orange); }
 #directory-title { font:800 var(--text-title)/1 var(--font-display); letter-spacing:-.025em; margin-bottom:18px; }
 #directory-title span { color:var(--orange); }
+
+.directory-links, .schedule-meta { display:flex; flex-wrap:wrap; gap:12px 24px; }
+.directory-links { margin:24px 0 44px; }
+.directory-links a, .schedule-filters button, .schedule-list button {
+  background:none; border:0; color:var(--cyan); padding:0; font:600 14px var(--font-ui);
+}
+.directory-links a:hover, .schedule-filters button:hover, .schedule-list button:hover { text-decoration:underline; }
+#agenda, #instructores { scroll-margin-top:calc(var(--header-height) + 24px); }
+#agenda { padding-bottom:48px; border-bottom:1px solid var(--line); margin-bottom:48px; }
+.directory h2 { font-size:clamp(30px,4vw,48px); }
+#agenda > p, #schedule [role="status"], .profile-content [role="status"] { font-size:14px; color:var(--muted); }
+.schedule-filters {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) auto;
+  align-items:end; gap:16px; margin:24px 0;
+}
+.schedule-filters label { min-width:0; }
+.schedule-filters input {
+  display:block; width:100%; min-width:0; height:48px; margin-top:8px;
+  padding:0 16px; border:1px solid #555; border-radius:24px;
+  background:#151618; color:white; color-scheme:dark; font:16px var(--font-ui);
+}
+.schedule-filters button { min-height:44px; }
+.schedule-list { display:grid; gap:18px; grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr)); }
+.schedule-list article {
+  display:flex; flex-direction:column; gap:12px; padding:22px; min-width:0;
+  border:1px solid #353638; border-radius:18px; background:#131416;
+  font:14px/1.5 var(--font-ui); overflow-wrap:anywhere;
+}
+.schedule-list time { color:var(--orange); font-size:13px; font-weight:700; }
+.schedule-list time::first-letter { text-transform:uppercase; }
+.schedule-list h3 { margin:0; font-size:30px; }
+.schedule-list button { align-self:flex-start; text-align:left; }
+.schedule-list p { margin:0; white-space:pre-line; }
+.schedule-meta { justify-content:space-between; margin-top:auto; padding-top:16px; border-top:1px solid var(--line); }
+.schedule-meta span { color:var(--cyan); }
+.schedule-list + .button { margin-top:20px; }
+.profile-content h2 { margin:24px 0 0; font-size:30px; }
+.profile-content > div { width:100%; }
+.profile-content .schedule-list article { background:#090a0b; padding:16px; }
+@media (max-width:760px) {
+  .schedule-filters { grid-template-columns:1fr; gap:10px; }
+  .schedule-filters button { justify-self:start; }
+}

@@ -1,3 +1,5 @@
+import { mountSchedule } from './schedule.js';
+
 const endpoint = 'https://portal-xdaw.vercel.app/api/directorio';
 const search = document.querySelector('#class-search');
 const grid = document.querySelector('.class-grid');
@@ -65,6 +67,7 @@ async function showProfile(id) {
   const { signal } = request;
   content.textContent = 'Cargando perfil…';
   if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
   try {
     const person = await read('/' + encodeURIComponent(id), signal);
     if (signal.aborted) return;
@@ -85,6 +88,9 @@ async function showProfile(id) {
       link.rel = 'noopener noreferrer';
       content.append(link);
     }
+    const schedule = element('div', '');
+    content.append(element('h2', 'Próximas clases'), element('small', 'Hora de Santiago · CLP'), schedule);
+    mountSchedule(schedule, { profile: id, signal });
   } catch {
     if (signal.aborted) return;
     const again = element('button', 'Reintentar');
@@ -133,3 +139,8 @@ dialog.onclose = () => request?.abort();
 search.oninput = render;
 retry.onclick = load;
 load();
+
+mountSchedule(document.querySelector('#schedule'), {
+  filters: document.querySelector('.schedule-filters'),
+  showProfile
+});
