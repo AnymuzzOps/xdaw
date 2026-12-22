@@ -1,3 +1,5 @@
+import { openReservation, syncReservation } from './reservation.js';
+
 const endpoint = 'https://portal-xdaw.vercel.app/api/clases';
 const timeZone = 'America/Santiago';
 const dayKey = new Intl.DateTimeFormat('sv-SE', { timeZone, dateStyle: 'short' });
@@ -37,6 +39,12 @@ function classCard(row, showProfile) {
   const seats = row.available === 0 ? 'Sin cupos' : row.available === 1 ? '1 cupo disponible' : row.available + ' cupos disponibles';
   footer.append(node('strong', price), node('span', seats));
   card.append(footer);
+  if (row.available > 0 && start.getTime() > Date.now()) {
+    const reserve = node('button', 'Reservar cupo', 'button');
+    reserve.setAttribute('aria-haspopup', 'dialog');
+    reserve.onclick = () => openReservation(row, date.textContent + ' · ' + clock.format(start));
+    card.append(reserve);
+  }
   return card;
 }
 
@@ -62,6 +70,7 @@ export function mountSchedule(root, { profile, signal, filters, showProfile }) {
     if (rows.length) {
       expiry = setTimeout(render, Math.min(2147483647, Date.parse(rows[0].starts_at) - now + 1));
     }
+    syncReservation(rows, profile);
     const query = filters ? new FormData(filters) : null;
     const teacher = fold(query?.get('teacher') || '');
     const place = fold(query?.get('place') || '');
@@ -132,6 +141,7 @@ export function mountSchedule(root, { profile, signal, filters, showProfile }) {
   filters?.addEventListener('submit', event => event.preventDefault());
   more.onclick = () => { limit += 6; render(); };
   retry.onclick = refresh;
+  document.addEventListener('reservation-refresh', refresh, { signal });
   const timer = setInterval(() => { if (!document.hidden) refresh(); }, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); }, { signal });
   signal?.addEventListener('abort', () => {

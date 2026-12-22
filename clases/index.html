@@ -11,8 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../src/styles.css?v=classes-1" />
   <link rel="stylesheet" href="../src/footer.css">
-  <link rel="stylesheet" href="../src/directory.css?v=4b">
-  <script type="module" src="../src/directory.js?v=4b"></script>
+  <link rel="stylesheet" href="../src/directory.css?v=reservas">
+  <script type="module" src="../src/directory.js?v=reservas"></script>
 </head>
 <body data-brand-logo-src="../public/media/brand/xdaw-logo.webp">
   <a class="skip" href="#contenido">Ir al contenido</a>
@@ -53,6 +53,19 @@
       <dialog id="class-profile" aria-label="Perfil del instructor">
         <form method="dialog"><button class="button">Cerrar</button></form>
         <div class="profile-content" aria-live="polite"></div>
+      </dialog>
+      <dialog id="reservation" aria-labelledby="reservation-title">
+        <button class="booking-close" type="button">Cerrar ×</button>
+        <h2 id="reservation-title">Reservar cupo</h2>
+        <p id="booking-class"></p>
+        <form method="dialog">
+          <label>Nombre<input name="name" autocomplete="name" minlength="2" maxlength="100" required></label>
+          <label>Correo electrónico<input name="email" autocomplete="email" type="email" maxlength="254" required></label>
+          <label>Participantes<input name="participants" type="number" inputmode="numeric" min="1" step="1" value="1" required></label>
+          <small>Tu solicitud requiere confirmación y aún no garantiza los cupos.</small>
+          <button class="button" type="submit">Enviar solicitud</button>
+        </form>
+        <p id="booking-message" role="status" aria-live="polite"></p>
       </dialog>
     </section>
   </main>

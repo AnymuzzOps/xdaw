@@ -39,10 +39,10 @@
 
 .directory-links, .schedule-meta { display:flex; flex-wrap:wrap; gap:12px 24px; }
 .directory-links { margin:24px 0 44px; }
-.directory-links a, .schedule-filters button, .schedule-list button {
+.directory-links a, .schedule-filters button, .schedule-list button:not(.button) {
   background:none; border:0; color:var(--cyan); padding:0; font:600 14px var(--font-ui);
 }
-.directory-links a:hover, .schedule-filters button:hover, .schedule-list button:hover { text-decoration:underline; }
+.directory-links a:hover, .schedule-filters button:hover, .schedule-list button:not(.button):hover { text-decoration:underline; }
 #agenda, #instructores { scroll-margin-top:calc(var(--header-height) + 24px); }
 #agenda { padding-bottom:48px; border-bottom:1px solid var(--line); margin-bottom:48px; }
 .directory h2 { font-size:clamp(30px,4vw,48px); }
@@ -67,7 +67,7 @@
 .schedule-list time { color:var(--orange); font-size:13px; font-weight:700; }
 .schedule-list time::first-letter { text-transform:uppercase; }
 .schedule-list h3 { margin:0; font-size:30px; }
-.schedule-list button { align-self:flex-start; text-align:left; }
+.schedule-list button:not(.button) { align-self:flex-start; text-align:left; }
 .schedule-list p { margin:0; white-space:pre-line; }
 .schedule-meta { justify-content:space-between; margin-top:auto; padding-top:16px; border-top:1px solid var(--line); }
 .schedule-meta span { color:var(--cyan); }
@@ -79,3 +79,21 @@
   .schedule-filters { grid-template-columns:1fr; gap:10px; }
   .schedule-filters button { justify-self:start; }
 }
+
+#reservation {
+  width:min(460px,92vw); max-height:90dvh; margin:auto; padding:clamp(18px,4vw,30px);
+  color:white; background:#131416; border:1px solid #353638; border-radius:18px;
+  font:15px/1.5 var(--font-ui); overflow-wrap:anywhere; overscroll-behavior:contain;
+}
+#reservation::backdrop { background:#000c; }
+#reservation h2 { font-size:34px; margin:6px 0 16px; }
+.booking-close { float:right; padding:8px; border:0; background:none; color:var(--cyan); font:inherit; }
+#booking-class { clear:both; }
+#reservation form:not([hidden]) { display:grid; gap:16px; }
+#reservation input {
+  display:block; width:100%; margin-top:5px; padding:12px; border-radius:12px;
+  color:white; background:#090a0b; border:1px solid #555; font:16px var(--font-ui);
+}
+#reservation button:disabled { cursor:not-allowed; opacity:.6; }
+#booking-message:not(:empty) { margin:16px 0 0; color:var(--cyan); }
+#booking-message code { display:block; margin-top:12px; color:white; user-select:all; }
