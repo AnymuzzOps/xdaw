@@ -11,8 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../src/styles.css?v=classes-1" />
   <link rel="stylesheet" href="../src/footer.css">
-  <link rel="stylesheet" href="../src/directory.css?v=4e1">
-  <script type="module" src="../src/directory.js?v=4e1"></script>
+  <link rel="stylesheet" href="../src/directory.css?v=4e2">
+  <script type="module" src="../src/directory.js?v=4e2"></script>
 </head>
 <body data-brand-logo-src="../public/media/brand/xdaw-logo.webp">
   <a class="skip" href="#contenido">Ir al contenido</a>
@@ -32,7 +32,7 @@
     <section class="directory section" id="clases" aria-labelledby="directory-title">
       <a class="back-home" href="../">← Volver al inicio</a>
       <h1 id="directory-title">ENCUENTRA <span>TU CLASE</span></h1>
-      <nav class="directory-links" aria-label="Explorar"><a href="#agenda">Próximas clases</a><a href="#instructores">Instructores ↓</a></nav>
+      <nav class="directory-links" aria-label="Explorar"><a href="#agenda">Próximas clases</a><button id="map-toggle" aria-expanded="false" aria-controls="class-map">Explorar mapa</button><a href="#instructores">Instructores ↓</a></nav>
       <section id="agenda" aria-labelledby="schedule-title">
         <h2 id="schedule-title">PRÓXIMAS <span>CLASES</span></h2>
         <p>Horarios de Santiago de Chile · Precios en CLP</p>
@@ -43,6 +43,10 @@
           <label>Modalidad<select name="mode"><option value="">Todas</option><option value="presencial">Presencial</option><option value="online">Online</option></select></label>
           <button type="reset">Limpiar filtros</button>
         </form>
+        <div id="class-map" hidden>
+          <p role="status"></p>
+          <div id="map-canvas" role="region" aria-label="Mapa de clases presenciales" hidden></div>
+        </div>
         <div id="schedule"></div>
       </section>
       <h2 id="instructores">INSTRUCTORES <span>XDAW</span></h2>

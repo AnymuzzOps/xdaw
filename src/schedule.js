@@ -1,3 +1,4 @@
+import { setupMap } from './class-map.js';
 import { openReservation, syncReservation } from './reservation.js?v=4e1';
 
 const endpoint = 'https://portal-xdaw.vercel.app/api/clases';
@@ -67,6 +68,13 @@ function classCard(row, showProfile) {
 }
 
 export function mountSchedule(root, { profile, signal, filters, showProfile }) {
+  const updateMap = filters && setupMap(row => {
+    const card = classCard(row);
+    card.querySelector('.details-toggle').remove();
+    card.querySelector('.class-details').remove();
+    card.querySelector('.class-info h3').after(node('p', row.instructor_name));
+    return card;
+  });
   const status = node('p', 'Cargando clases…');
   status.setAttribute('role', 'status');
   const list = node('div', '', 'schedule-list');
@@ -103,6 +111,7 @@ export function mountSchedule(root, { profile, signal, filters, showProfile }) {
     status.textContent = !rows.length ? 'Aún no hay clases programadas. Vuelve a consultar más adelante.'
       : !matches.length ? 'No encontramos clases con esos filtros. Prueba otra fecha o limpia los filtros.'
       : matches.length === 1 ? '1 clase' : matches.length + ' clases';
+    updateMap?.(matches);
     status.classList.toggle('empty-schedule', !matches.length);
     list.replaceChildren(...matches.slice(0, limit).map(row => classCard(row, showProfile)));
     more.hidden = matches.length <= limit;
@@ -144,6 +153,7 @@ export function mountSchedule(root, { profile, signal, filters, showProfile }) {
     } catch {
       if (signal?.aborted) return;
       ready = false;
+      updateMap?.(null);
       list.replaceChildren();
       more.hidden = true;
       retry.hidden = false;
