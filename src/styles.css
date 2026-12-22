@@ -454,3 +454,8 @@ h2 span { color:var(--orange); }
   .scroll-item { opacity: 1; translate: none; scale: none; }
   .journey .steps.scroll-position li::after { transform: none; }
 }
+
+.site-header #nav a[aria-current="page"] { color:var(--header-accent); }
+@media (1024px <= width < 1180px) {
+  .site-header { --header-gap:14px; --nav-gap:12px; --logo-width:132px; --page-gutter:24px; }
+}

@@ -30,3 +30,9 @@
 #class-profile::backdrop { background:#000c; }
 #class-profile form { text-align:right; margin-bottom:14px; }
 .profile-content p { white-space:pre-line; margin:8px 0; }
+
+.directory { min-height:65vh; padding-top:clamp(28px,5vw,64px); }
+.back-home { display:inline-block; margin-bottom:32px; font-size:14px; color:var(--muted); }
+.back-home:hover { color:var(--orange); }
+#directory-title { font:800 var(--text-title)/1 var(--font-display); letter-spacing:-.025em; margin-bottom:18px; }
+#directory-title span { color:var(--orange); }
