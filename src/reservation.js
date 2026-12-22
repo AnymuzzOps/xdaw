@@ -15,6 +15,7 @@ function updateControls() {
   clearTimeout(cooldown);
   const wait = retryAt - Date.now();
   const unavailable = !selected?.available || Date.parse(selected.starts_at) <= Date.now();
+  form.setAttribute('aria-busy', String(sending));
   close.disabled = sending;
   for (const input of [guest, email, quantity]) input.disabled = sending;
   submit.disabled = sending || unavailable || wait > 0;
@@ -31,16 +32,31 @@ function updateControls() {
   }
 }
 
+function updateQuantity(available) {
+  quantity.max = Math.min(available, 10000);
+  quantity.setCustomValidity('');
+  dialog.querySelector('#seat-help').textContent = 'Cupos disponibles: ' + available;
+}
+
+quantity.oninput = () => quantity.setCustomValidity('');
+quantity.oninvalid = () => {
+  quantity.setCustomValidity('Indica una cantidad entera entre 1 y ' + quantity.max + '.');
+};
+email.oninput = () => email.setCustomValidity('');
+email.oninvalid = () => email.setCustomValidity('Ingresa un correo válido, por ejemplo nombre@dominio.cl.');
+
 export function openReservation(row, schedule) {
   if (dialog.open || sending) return;
   selected = row;
   form.reset();
   form.hidden = false;
   guest.setCustomValidity('');
-  quantity.max = Math.min(row.available, 10000);
+  email.setCustomValidity('');
+  updateQuantity(row.available);
+  dialog.querySelector('#reservation-title').textContent = 'Reservar cupo';
   message.textContent = '';
   dialog.querySelector('#booking-class').textContent =
-    row.title + ' · ' + row.instructor_name + ' · ' + schedule + ' (Santiago)';
+    row.title + ' · ' + row.instructor_name + '\n' + schedule;
   updateControls();
   dialog.showModal();
   guest.focus();
@@ -53,7 +69,7 @@ export function syncReservation(rows, profile) {
   const available = current?.available ?? 0;
   if (available === selected.available) return;
   selected = { ...selected, available };
-  quantity.max = Math.min(available, 10000);
+  updateQuantity(available);
   if (!sending && available) message.textContent = 'Cupos disponibles ahora: ' + available;
   updateControls();
 }
@@ -95,11 +111,12 @@ form.onsubmit = async event => {
     if (response.status === 201) {
       const receipt = await response.json();
       if (receipt.status !== 'pending' || !receipt.code) throw new Error('Respuesta inesperada');
+      dialog.querySelector('#reservation-title').textContent = 'Solicitud recibida';
       form.hidden = true;
       form.reset();
       const code = document.createElement('code');
       code.textContent = receipt.code;
-      message.replaceChildren('Solicitud recibida. Tu reserva queda pendiente de confirmación. Guarda tu código.', code);
+      message.replaceChildren('Tu reserva queda pendiente de confirmación. Guarda tu código.', code);
     } else if (response.status === 409) {
       message.textContent = 'La clase no está disponible, faltan cupos o ya enviaste una solicitud con este correo.';
     } else if (response.status === 429) {
@@ -116,6 +133,6 @@ form.onsubmit = async event => {
   } finally {
     sending = false;
     updateControls();
-    if (form.hidden) close.focus();
+    if (form.hidden) { close.focus(); dialog.scrollTop = 0; }
   }
 };

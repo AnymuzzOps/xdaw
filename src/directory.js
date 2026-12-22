@@ -1,4 +1,4 @@
-import { mountSchedule } from './schedule.js?v=reservas';
+import { mountSchedule } from './schedule.js?v=4e1';
 
 const endpoint = 'https://portal-xdaw.vercel.app/api/directorio';
 const search = document.querySelector('#class-search');

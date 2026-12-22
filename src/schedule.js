@@ -1,4 +1,4 @@
-import { openReservation, syncReservation } from './reservation.js';
+import { openReservation, syncReservation } from './reservation.js?v=4e1';
 
 const endpoint = 'https://portal-xdaw.vercel.app/api/clases';
 const timeZone = 'America/Santiago';
@@ -22,28 +22,46 @@ function classCard(row, showProfile) {
   const card = document.createElement('article');
   const date = node('time', dayLabel.format(start));
   date.dateTime = row.starts_at;
-  card.append(date, node('h3', row.title));
+  const when = node('div', '', 'class-time');
+  const info = node('div', '', 'class-info');
+  const actions = node('div', '', 'class-actions');
+  info.append(node('h3', row.title));
   if (showProfile) {
     const teacher = node('button', row.instructor_name + ' ↗');
     teacher.setAttribute('aria-haspopup', 'dialog');
     teacher.onclick = () => showProfile(row.public_id);
-    card.append(teacher);
+    info.append(teacher);
   }
-  if (row.description) card.append(node('p', row.description));
+
   const nextDay = dayKey.format(start) !== dayKey.format(end) ? ' (+1 día)' : '';
-  card.append(
-    node('p', clock.format(start) + ' – ' + clock.format(end) + nextDay + ' · ' + row.duration_minutes + ' min'),
-    node('p', row.modality === 'online' ? 'Online' : 'Presencial · ' + row.location)
-  );
+  const hours = clock.format(start) + ' – ' + clock.format(end) + nextDay;
+  const place = row.modality === 'online' ? 'Online' : 'Presencial · ' + row.location;
+  const duration = row.duration_minutes + ' min';
+  when.append(date, node('strong', hours), node('span', duration));
+  info.append(node('p', place));
+  const details = node('div', '', 'class-details');
+  details.hidden = true;
+  details.append(node('h4', 'Sobre la clase'),
+    node('p', row.description || 'El instructor aún no ha añadido una descripción.'),
+    node('p', row.instructor_name + ' · ' + place),
+    node('p', hours + ' (Santiago) · ' + duration + ' · ' + price));
+  const toggle = node('button', 'Ver detalles', 'details-toggle');
+  toggle.setAttribute('aria-expanded', 'false');
+  toggle.onclick = () => {
+    details.hidden = !details.hidden;
+    toggle.setAttribute('aria-expanded', String(!details.hidden));
+    toggle.textContent = details.hidden ? 'Ver detalles' : 'Ocultar detalles';
+  };
+  actions.append(toggle);
   const footer = node('div', '', 'schedule-meta');
   const seats = row.available === 0 ? 'Sin cupos' : row.available === 1 ? '1 cupo disponible' : row.available + ' cupos disponibles';
   footer.append(node('strong', price), node('span', seats));
-  card.append(footer);
+  card.append(when, info, footer, actions, details);
   if (row.available > 0 && start.getTime() > Date.now()) {
-    const reserve = node('button', 'Reservar cupo', 'button');
+    const reserve = node('button', 'Reservar', 'button');
     reserve.setAttribute('aria-haspopup', 'dialog');
-    reserve.onclick = () => openReservation(row, date.textContent + ' · ' + clock.format(start));
-    card.append(reserve);
+    reserve.onclick = () => openReservation(row, date.textContent + '\n' + hours + ' (Santiago) · ' + duration + '\n' + place + ' · ' + price);
+    actions.append(reserve);
   }
   return card;
 }
@@ -75,14 +93,17 @@ export function mountSchedule(root, { profile, signal, filters, showProfile }) {
     const teacher = fold(query?.get('teacher') || '');
     const place = fold(query?.get('place') || '');
     const day = query?.get('day');
+    const mode = query?.get('mode');
     const matches = rows.filter(row =>
+      (!mode || row.modality === mode) &&
       fold(row.instructor_name).includes(teacher) &&
       fold(row.location + ' ' + row.modality).includes(place) &&
       (!day || dayKey.format(new Date(row.starts_at)) === day)
     );
-    status.textContent = !rows.length ? 'No hay próximas clases publicadas.'
-      : !matches.length ? 'Sin coincidencias. Prueba otra fecha o ubicación.'
+    status.textContent = !rows.length ? 'Aún no hay clases programadas. Vuelve a consultar más adelante.'
+      : !matches.length ? 'No encontramos clases con esos filtros. Prueba otra fecha o limpia los filtros.'
       : matches.length === 1 ? '1 clase' : matches.length + ' clases';
+    status.classList.toggle('empty-schedule', !matches.length);
     list.replaceChildren(...matches.slice(0, limit).map(row => classCard(row, showProfile)));
     more.hidden = matches.length <= limit;
   }

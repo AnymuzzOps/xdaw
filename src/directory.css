@@ -48,19 +48,19 @@
 .directory h2 { font-size:clamp(30px,4vw,48px); }
 #agenda > p, #schedule [role="status"], .profile-content [role="status"] { font-size:14px; color:var(--muted); }
 .schedule-filters {
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) auto;
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) auto;
   align-items:end; gap:16px; margin:24px 0;
 }
 .schedule-filters label { min-width:0; }
-.schedule-filters input {
+.schedule-filters input, .schedule-filters select {
   display:block; width:100%; min-width:0; height:48px; margin-top:8px;
   padding:0 16px; border:1px solid #555; border-radius:24px;
   background:#151618; color:white; color-scheme:dark; font:16px var(--font-ui);
 }
 .schedule-filters button { min-height:44px; }
-.schedule-list { display:grid; gap:18px; grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr)); }
+.schedule-list { display:grid; gap:18px; grid-template-columns:minmax(0,1fr); }
 .schedule-list article {
-  display:flex; flex-direction:column; gap:12px; padding:22px; min-width:0;
+  display:grid; grid-template-columns:minmax(0,1fr); gap:16px; padding:20px; min-width:0;
   border:1px solid #353638; border-radius:18px; background:#131416;
   font:14px/1.5 var(--font-ui); overflow-wrap:anywhere;
 }
@@ -69,14 +69,14 @@
 .schedule-list h3 { margin:0; font-size:30px; }
 .schedule-list button:not(.button) { align-self:flex-start; text-align:left; }
 .schedule-list p { margin:0; white-space:pre-line; }
-.schedule-meta { justify-content:space-between; margin-top:auto; padding-top:16px; border-top:1px solid var(--line); }
+.schedule-meta { justify-content:space-between; padding-top:16px; border-top:1px solid var(--line); }
 .schedule-meta span { color:var(--cyan); }
 .schedule-list + .button { margin-top:20px; }
 .profile-content h2 { margin:24px 0 0; font-size:30px; }
 .profile-content > div { width:100%; }
 .profile-content .schedule-list article { background:#090a0b; padding:16px; }
-@media (max-width:760px) {
-  .schedule-filters { grid-template-columns:1fr; gap:10px; }
+@media (max-width:960px) {
+  .schedule-filters { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
   .schedule-filters button { justify-self:start; }
 }
 
@@ -97,3 +97,40 @@
 #reservation button:disabled { cursor:not-allowed; opacity:.6; }
 #booking-message:not(:empty) { margin:16px 0 0; color:var(--cyan); }
 #booking-message code { display:block; margin-top:12px; color:white; user-select:all; }
+
+.class-time, .class-info { display:grid; gap:5px; justify-items:start; min-width:0; }
+.class-time { border-left:3px solid var(--orange); padding-left:14px; }
+.class-time strong { font:700 26px/1.1 var(--font-display); }
+.class-time span, .class-info p { color:#ccc; }
+.class-info button { min-height:32px; }
+.schedule-meta strong { font-size:18px; }
+.class-actions { display:flex; gap:10px; flex-wrap:wrap; }
+.class-actions button { flex:1; min-height:46px; }
+.class-actions .button { color:var(--black); }
+.schedule-list .class-actions .details-toggle {
+  border:1px solid #555; border-radius:32px; color:white; text-align:center; padding:8px;
+}
+.schedule-list .class-actions .details-toggle[aria-expanded=true] { border-color:var(--cyan); }
+.class-details { grid-column:1/-1; border-top:1px solid var(--line); padding-top:16px; }
+.class-details h4 { margin:0 0 8px; color:var(--orange); }
+.class-details p + p { margin-top:10px; color:#ccc; }
+.empty-schedule { background:#131416; border-radius:14px; padding:20px; }
+#booking-class { white-space:pre-line; padding:14px; background:#090a0b; border-left:3px solid var(--orange); }
+#seat-help { color:var(--cyan); }
+#reservation input:user-invalid { border-color:#ff926b; }
+#booking-message code { padding:12px; background:#090a0b; border-radius:10px; }
+@media (min-width:961px) {
+  #schedule article { grid-template-columns:1fr 1.65fr .9fr 150px; align-items:center; }
+  #schedule .schedule-meta { display:grid; gap:4px; border:0; padding:0; }
+  #schedule .class-actions { flex-direction:column; }
+  #schedule .class-actions button { width:100%; }
+}
+@media (min-width:640px) and (max-width:960px) {
+  #schedule article { grid-template-columns:1fr 1.4fr; align-items:center; }
+  #schedule .schedule-meta { border:0; padding:0; }
+}
+@media (max-width:420px) {
+  .schedule-filters { grid-template-columns:minmax(0,1fr); }
+  .schedule-list article { padding:16px; }
+  .class-actions button { min-width:110px; }
+}

@@ -11,8 +11,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../src/styles.css?v=classes-1" />
   <link rel="stylesheet" href="../src/footer.css">
-  <link rel="stylesheet" href="../src/directory.css?v=reservas">
-  <script type="module" src="../src/directory.js?v=reservas"></script>
+  <link rel="stylesheet" href="../src/directory.css?v=4e1">
+  <script type="module" src="../src/directory.js?v=4e1"></script>
 </head>
 <body data-brand-logo-src="../public/media/brand/xdaw-logo.webp">
   <a class="skip" href="#contenido">Ir al contenido</a>
@@ -40,6 +40,7 @@
           <label>Instructor<input type="search" name="teacher" placeholder="Nombre"></label>
           <label>Ubicación<input type="search" name="place" placeholder="Lugar u online"></label>
           <label>Fecha<input type="date" name="day"></label>
+          <label>Modalidad<select name="mode"><option value="">Todas</option><option value="presencial">Presencial</option><option value="online">Online</option></select></label>
           <button type="reset">Limpiar filtros</button>
         </form>
         <div id="schedule"></div>
@@ -61,7 +62,8 @@
         <form method="dialog">
           <label>Nombre<input name="name" autocomplete="name" minlength="2" maxlength="100" required></label>
           <label>Correo electrónico<input name="email" autocomplete="email" type="email" maxlength="254" required></label>
-          <label>Participantes<input name="participants" type="number" inputmode="numeric" min="1" step="1" value="1" required></label>
+          <label>Participantes<input aria-describedby="seat-help" name="participants" type="number" inputmode="numeric" min="1" step="1" value="1" required></label>
+          <small id="seat-help"></small>
           <small>Tu solicitud requiere confirmación y aún no garantiza los cupos.</small>
           <button class="button" type="submit">Enviar solicitud</button>
         </form>
