@@ -69,8 +69,9 @@ export function setupMap(makeCard) {
         const point = [first.latitude, first.longitude];
         bounds.extend(point);
         const title = first.location + ' · ' + rows.map(row => row.title).join(', ');
-        const marker = L.marker(point, { icon, title }).addTo(map);
-        marker.getElement().setAttribute('aria-label', title);
+        const marker = L.marker(point, { icon, title });
+        marker.once('add', () => marker.getElement().setAttribute('aria-label', title));
+        marker.addTo(map);
         marker.bindPopup(() => {
           const cards = document.createElement('div');
           cards.className = 'schedule-list';

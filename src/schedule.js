@@ -1,4 +1,4 @@
-import { setupMap } from './class-map.js';
+import { setupMap } from './class-map.js?v=4e2a';
 import { openReservation, syncReservation } from './reservation.js?v=4e1';
 
 const endpoint = 'https://portal-xdaw.vercel.app/api/clases';
