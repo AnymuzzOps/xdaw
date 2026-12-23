@@ -14,7 +14,7 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-media { display:none; }
 }
-.manifesto { justify-content:space-between;gap:0;padding:16px 0 clamp(34px,4vw,60px); }
+.manifesto { justify-content:space-between;gap:0;padding:clamp(34px,4vw,60px) 0; }
 .manifesto-line { font-size:min(3.6vw,49px); }
 .about { padding:0; }
 .about .wrap { grid-template-columns:1.1fr 1fr; }
