@@ -104,9 +104,9 @@ main .label,.join .label,.org-copy>p.label:not(.kicker) {
 .world-dance { grid-row:span 2; }
 .world-card-copy { position:relative;inset:auto; }
 .world-card-copy:before { display:none; }
-.world-card-media > img { object-position:50% 24%;opacity:1; }
-.world-exotic .world-card-media img { object-position:50% 16%; }
-.world-workout .world-card-media img { object-position:50% 26%; }
+.world-card-media > img { object-position:50% 41%;opacity:1; }
+.world-exotic .world-card-media img { object-position:50% 1%; }
+.world-workout .world-card-media img { object-position:50% 52%; }
 .world-card-media:after { background:linear-gradient(0deg,#111013f5,transparent 82%),linear-gradient(90deg,#11101370,transparent 75%); }
 .world-card h3 { font-size:clamp(34px,3.1vw,56px);margin:0 0 4px;color:var(--accent); }
 .world-card p { min-height:0;margin:0;font-size:clamp(14px,1vw,17px); }
@@ -127,7 +127,9 @@ main .label,.join .label,.org-copy>p.label:not(.kicker) {
 .ritual .experience-copy { grid-column:2;padding:clamp(16px,1.65vw,32px); }
 .ritual h3 { font-size:clamp(28px,2.6vw,46px);margin-bottom:12px; }
 .ritual p { font-size:inherit;margin-bottom:14px; }
-.experience-layout article:not(.ritual) img { display:none; }
+.experience-layout .kids-row img { display:none; }
+.community-row { display:flex;align-items:center;gap:14px; }
+.community-row img { width:27%;height:auto;flex:none; }
 .events-row { border-bottom:1px solid var(--line); }
 
 /* Organizaciones y cierre */
@@ -265,4 +267,38 @@ main .label,.join .label,.org-copy>p.label:not(.kicker) {
   .hero-action .button { gap:4px;padding-inline:8px; }
   .world-card { padding:10px; }
   .universal-footer .uf-navigation { gap:6px; }
+}
+
+/* Encuadres de las fotografías oficiales */
+.hero-poster .hero-media { object-position:50% 52%; }
+.world-card-media picture,.org-media picture { display:block;height:100%; }
+.world-card-media picture img { transition:transform .3s ease; }
+@media (prefers-reduced-motion:no-preference) and (hover:hover) {
+  .world-card:hover picture img { transform:scale(1.03); }
+}
+.editorial-intro picture img,.training-intro > img { display:block;height:auto;aspect-ratio:1.5; }
+.editorial .creator { display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:28px 5%; }
+.editorial .creator h1 { font-size:min(9vw,144px); }
+.creator img { width:100%;height:auto;aspect-ratio:1.12;object-position:50% 28%; }
+.creator p,.training-intro p { margin-top:20px;max-width:48ch; }
+.photo-sequence article:nth-child(2) img { object-position:50% 1%; }
+.photo-sequence article:last-child img { object-position:center; }
+@media(max-width:850px) {
+  .editorial .creator { grid-template-columns:1fr; }
+  .editorial .creator h1 { font-size:15vw; }
+  .editorial .creator img { max-height:520px;object-position:center 24%; }
+}
+@media(max-width:760px) {
+  .hero-poster .hero-media { object-position:center 38%; }
+  .world-workout { min-height:clamp(224px,52vw,290px); }
+  .world-workout .world-card-media img { object-position:50% 70%; }
+  .experience-layout .ritual img { object-position:50% 26%; }
+  .org-media img { object-position:50% 78%; }
+  .photo-sequence article:last-child img { object-position:50% 32%; }
+}
+@media(min-width:761px) {
+  .world-exotic .world-card-media { background:#0b0b13; }
+  .world-exotic .world-card-media img { width:62%;margin-left:auto;display:block;object-position:50% 5%; }
+  .world-exotic .world-card-copy { max-width:42%; }
+  .world-exotic .world-card-media::after { background:linear-gradient(90deg,#0b0b13 38%,transparent 55%); }
 }

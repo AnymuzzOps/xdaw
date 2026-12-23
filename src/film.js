@@ -1,7 +1,12 @@
 const openFilm = document.querySelector('.watch');
 const film = document.querySelector('.film');
 const player = film.querySelector('video');
-const background = document.querySelector('.hero-media');
+const background = document.querySelector('video.hero-media');
+const poster = document.querySelector('.hero-poster');
+const showVideo = () => { poster.hidden = true; };
+background.addEventListener('playing', showVideo);
+background.addEventListener('error', () => { poster.hidden = false; });
+if (!background.paused && background.readyState >= 2) showVideo();
 let resumeBackground = false;
 
 openFilm.hidden = false;
