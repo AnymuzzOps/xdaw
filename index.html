@@ -27,7 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./src/styles.css?v=pages26" />
   <link rel="stylesheet" href="./src/footer.css?v=marca2026">
-  <link rel="stylesheet" href="./src/art.css?v=1">
+  <link rel="stylesheet" href="./src/art.css?v=hero2">
 </head>
 <body data-brand-logo-src="./public/media/brand/xdaw-logo.webp">
   <a class="skip" href="#contenido">Ir al contenido</a>
@@ -49,8 +49,10 @@
 
   <main id="contenido" tabindex="-1">
     <section class="hero" id="inicio">
-      <!-- Asset futuro: video o fotografía real de una clase XDAW, sin texto incorporado. -->
-      <div class="asset-visual hero-media" aria-hidden="true"></div>
+      <video class="hero-media" autoplay muted loop playsinline preload="metadata"
+             aria-hidden="true" tabindex="-1" disablepictureinpicture disableremoteplayback>
+        <source src="./public/media/hero-silent.mp4" type="video/mp4" media="(prefers-reduced-motion: no-preference)">
+      </video>
       <div class="hero-shade"></div>
       <div class="hero-content reveal">
         <h1 class="hero-logo has-brand-logo" data-brand-logo aria-label="XDAW"><img class="brand-logo-image" src="./public/media/brand/xdaw-logo.webp" alt="XDAW" width="1254" height="1254" decoding="async"></h1>
