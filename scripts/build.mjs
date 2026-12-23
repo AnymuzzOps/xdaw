@@ -24,7 +24,7 @@ if (hasBrandLogo) {
 }
 await writeFile('dist/index.html', html);
 
-for (const route of ['clases', 'que-es-xdaw', 'historia']) {
+for (const route of ['clases', 'que-es-xdaw', 'historia', 'instructores']) {
   const page = await readFile(`${route}/index.html`, 'utf8');
   await mkdir(`dist/${route}`, { recursive: true });
   await writeFile(`dist/${route}/index.html`, page.replaceAll('../public/media/', '../media/'));
