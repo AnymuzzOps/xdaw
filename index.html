@@ -27,6 +27,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./src/styles.css?v=pages26" />
   <link rel="stylesheet" href="./src/footer.css?v=marca2026">
+  <link rel="stylesheet" href="./src/art.css?v=1">
 </head>
 <body data-brand-logo-src="./public/media/brand/xdaw-logo.webp">
   <a class="skip" href="#contenido">Ir al contenido</a>
@@ -36,13 +37,11 @@
     <button class="menu-toggle" aria-expanded="false" aria-controls="nav"><span aria-hidden="true"></span><span aria-hidden="true"></span><span class="sr-only">Abrir menú</span></button>
     <nav id="nav" aria-label="Navegación principal">
       <a href="#inicio" aria-current="page">Inicio</a>
-      <a href="./que-es-xdaw/">¿Qué es XDAW?</a>
+      <a href="./que-es-xdaw/">Qué es XDAW</a>
       <a href="#mundos">Mundos</a>
-      <a href="#metodo">Método</a>
       <a href="#experiencias">Experiencias</a>
       <a href="./historia/">Historia</a>
       <a href="#academy">Academy</a>
-      <a href="#contacto">Contacto</a>
     </nav>
     <a class="button header-cta" href="./clases/">Encuentra tu clase</a>
     </div>
@@ -55,8 +54,10 @@
       <div class="hero-shade"></div>
       <div class="hero-content reveal">
         <h1 class="hero-logo has-brand-logo" data-brand-logo aria-label="XDAW"><img class="brand-logo-image" src="./public/media/brand/xdaw-logo.webp" alt="XDAW" width="1254" height="1254" decoding="async"></h1>
-        <p class="hero-lead">Dance fitness creado en Chile. <span>Baila a tu manera, entrena en grupo.</span></p>
-        <a class="button" href="./clases/">Encuentra tu clase</a>
+        <div class="hero-action">
+          <p class="hero-lead">Dance fitness creado en Chile. <span>Baila a tu manera, entrena en grupo.</span></p>
+          <a class="button" href="./clases/">Encuentra tu clase</a>
+        </div>
       </div>
       <a class="scroll-cue" href="#que-es-xdaw"><span>Explora</span><svg class="ui-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a>
     </section>
@@ -67,16 +68,17 @@
 
     <section class="about band" id="que-es-xdaw">
       <div class="wrap reveal">
-        <h2>¿QUÉ ES XDAW?</h2>
+        <img src="./public/media/vive-xdaw/la-vibracion-del-grupo.webp" alt="Grupo compartiendo una clase de XDAW" width="1628" height="966" loading="lazy">
         <div>
-          <p>En XDAW, el ritmo guía el entrenamiento. Descubre cómo se combinan la danza, el trabajo físico y la expresión en una clase.</p>
+          <h2>¿Qué es <span>XDAW?</span></h2>
+          <p>Una misma secuencia, tantas formas de bailarla como personas en la sala. Descubre cómo el ritmo conecta la danza con el entrenamiento.</p>
           <a class="button secondary-button" href="./que-es-xdaw/">Conoce XDAW</a>
         </div>
       </div>
     </section>
 
     <section class="worlds" id="mundos">
-      <div class="section-heading wrap reveal"><h2>LOS MUNDOS <span>XDAW</span></h2><p class="section-intro">Tres modalidades para elegir cómo quieres bailar y entrenar.</p></div>
+      <div class="section-heading wrap reveal"><h2>LOS MUNDOS <span>XDAW</span></h2><p class="section-intro">Tres modalidades para elegir cómo quieres bailar y entrenar. <a href="#metodo">Explora el método</a></p></div>
       <div class="world-cards wrap">
         <article class="world-card world-dance reveal"><div class="asset-visual world-card-media"><img src="./public/media/worlds/xdaw-dance.webp" alt="Bailarina en movimiento entre luces y humo naranja" width="1122" height="1402" loading="lazy" decoding="async"></div><div class="world-card-copy"><h3>DANCE</h3><p>Sigue el ritmo y conecta los pasos en secuencias de baile.</p><a href="./clases/">Ver clases</a></div></article>
         <article class="world-card world-exotic reveal"><div class="asset-visual world-card-media"><img src="./public/media/worlds/xdaw-exotic.webp" alt="Bailarín en una pose de suelo entre luces magenta" width="1122" height="1402" loading="lazy" decoding="async"></div><div class="world-card-copy"><h3>EXOTIC</h3><p>Explora la sensualidad del movimiento con tu propio estilo.</p><a href="./clases/">Ver clases</a></div></article>
@@ -113,27 +115,26 @@
     </section>
 
     <section class="origin section" id="historia">
-      <div class="origin-copy reveal">
-        <h2>LA HISTORIA DE KLAUDIO</h2>
-        <p>Una idea que nació en Hawái y tomó forma en Chile. Conoce a Klaudio Reies, creador de XDAW.</p>
+      <h2>La historia de <span>Klaudio Reies</span></h2>
+      <div class="origin-copy">
+        <p>En 2021, una experiencia personal en Hawái inspiró a Klaudio. En Chile, convirtió aquella idea en XDAW.</p>
         <a class="button secondary-button" href="./historia/">Conoce su historia</a>
       </div>
-      <div class="origin-photo" aria-hidden="true">2021</div>
     </section>
 
     <section class="academy" id="academy">
       <div class="academy-media asset-visual" aria-hidden="true"></div>
       <div class="academy-overlay"></div>
-      <div class="academy-copy reveal"><p class="kicker">Enseña XDAW</p><h2>XDAW ACADEMY</h2><p>Formación oficial para quienes quieren enseñar XDAW.</p><div class="academy-pillars"><article><h3>Metodología rítmica</h3><p>Cómo organizar las secuencias de baile y estructurar una clase.</p></article><article><h3>Liderazgo escénico</h3><p>Cómo guiar al grupo y comunicar los movimientos.</p></article><article><h3>Comunidad profesional</h3><p>Intercambio de prácticas entre instructores XDAW.</p></article></div><a class="button academy-button" href="https://xdawacademy.cl" rel="external">Conoce XDAW Academy <svg class="ui-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+      <div class="academy-copy reveal"><p class="kicker">Enseña XDAW</p><h2>XDAW ACADEMY</h2><p>Formación oficial para quienes quieren enseñar XDAW.</p><div class="academy-pillars"><article><h3>Metodología rítmica</h3><p>Cómo organizar las secuencias de baile y estructurar una clase.</p></article><article><h3>Liderazgo escénico</h3><p>Cómo guiar al grupo y comunicar los movimientos.</p></article><article><h3>Comunidad profesional</h3><p>Intercambio de prácticas entre instructores XDAW.</p></article></div><a class="button academy-button" href="https://xdawacademy.cl" rel="external">Explora la formación <svg class="ui-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
     </section>
 
-    <section class="closing" id="contacto"><div class="closing-x" aria-hidden="true">X</div><div class="reveal"><h2>¿CUÁNDO QUIERES BAILAR?</h2><p>Elige una fecha y encuentra tu próxima clase presencial u online.</p><div class="closing-links"><a class="button" href="./clases/">Encuentra tu clase</a><a class="button secondary-button" href="#metodo">Ver el método</a></div></div></section>
+    <section class="closing" id="contacto"><div class="reveal"><h2>¿CUÁNDO QUIERES <span>BAILAR?</span></h2><p>Elige una fecha y encuentra tu próxima clase presencial u online.</p><div class="closing-links"><a class="button" href="./clases/">Encuentra tu clase</a><a class="button secondary-button" href="mailto:contacto@xdaw.cl">Escríbenos</a></div></div></section>
   </main>
 
   <footer class="universal-footer" data-brand="xdaw">
   <div class="uf-inner">
     <div class="uf-top"><a class="uf-logo" href="#inicio" aria-label="XDAW, inicio"><img class="brand-logo-image" src="./public/media/brand/xdaw-logo.webp" alt="" width="1254" height="1254" decoding="async" loading="lazy"></a><p class="uf-description">Exotic Dance Workout</p><a class="uf-cross" href="https://xdawacademy.cl">XDAW Academy<svg class="uf-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
-    <nav class="uf-navigation" aria-label="Navegación de pie de página"><section class="uf-group"><h2>Explora</h2><ul><li><a href="#experiencias">Experiencias</a></li><li><a href="#mundos">Mundos</a></li><li><a href="#metodo">Método</a></li><li><a href="#kids">Kids</a></li></ul></section><section class="uf-group"><h2>Conecta</h2><ul><li><a href="./clases/">Clases</a></li><li><a href="#eventos">Eventos</a></li><li><a href="mailto:contacto@xdaw.cl">Contacto</a></li></ul></section><section class="uf-group"><h2>Más XDAW</h2><ul><li><a href="#organizaciones">Organizaciones</a></li></ul></section></nav>
+    <nav class="uf-navigation" aria-label="Navegación de pie de página"><section class="uf-group"><h2>Explora</h2><ul><li><a href="#experiencias">Experiencias</a></li><li><a href="#mundos">Mundos</a></li><li><a href="#metodo">Método</a></li><li><a href="#kids">Kids</a></li></ul></section><section class="uf-group"><h2>Conecta</h2><ul><li><a href="./clases/">Clases</a></li><li><a href="#eventos">Eventos</a></li><li><a href="#contacto">Contacto</a></li></ul></section><section class="uf-group"><h2>Más XDAW</h2><ul><li><a href="#organizaciones">Organizaciones</a></li></ul></section></nav>
     <div class="uf-bottom"><p>© 2026 XDAW. Todos los derechos reservados.</p><nav aria-label="Información legal"><a href="mailto:contacto@xdaw.cl">Consultas legales</a></nav></div>
   </div>
 </footer>
