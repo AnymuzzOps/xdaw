@@ -24,20 +24,10 @@ if (hasBrandLogo) {
 }
 await writeFile('dist/index.html', html);
 
-for (const route of ['clases', 'que-es-xdaw', 'historia', 'instructores']) {
+for (const route of ['clases', 'que-es-xdaw', 'historia', 'instructores', 'kids', 'eventos']) {
   const page = await readFile(`${route}/index.html`, 'utf8');
   await mkdir(`dist/${route}`, { recursive: true });
   await writeFile(`dist/${route}/index.html`, page.replaceAll('../public/media/', '../media/'));
-}
-
-// Static-host fallbacks keep the future public routes navigable until their
-// dedicated experiences are implemented.
-for (const route of ['kids', 'eventos']) {
-  await mkdir(`dist/${route}`, { recursive: true });
-  // Route fallbacks live one directory deeper. The base keeps the same
-  // document-relative URLs working locally and below a Pages project path.
-  const routeHtml = html.replace('<head>', '<head>\n  <base href="../">');
-  await writeFile(`dist/${route}/index.html`, routeHtml);
 }
 
 console.log('XDAW static site built in dist/');
