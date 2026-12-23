@@ -19,7 +19,7 @@ if (hasBrandLogo) {
       const classes = attributes.includes('has-brand-logo') ? attributes : attributes.replace(/class="([^"]*)"/, 'class="$1 has-brand-logo"');
       const label = tag === 'a' && !classes.includes('aria-label=') ? ' aria-label="XDAW, inicio"' : '';
       const alt = tag === 'h1' ? 'XDAW' : '';
-      return `<${tag}${classes}${label}><img class="brand-logo-image" src="./media/brand/xdaw-logo.webp" alt="${alt}" width="1254" height="1254" decoding="async"></${tag}>`;
+      return `<${tag}${classes}${label}><img class="brand-logo-image" src="./media/brand/xdaw-logo.webp?v=60ee13c" alt="${alt}" width="1636" height="336" decoding="async"></${tag}>`;
     });
 }
 await writeFile('dist/index.html', html);
