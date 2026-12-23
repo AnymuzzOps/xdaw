@@ -24,9 +24,11 @@ if (hasBrandLogo) {
 }
 await writeFile('dist/index.html', html);
 
-const directory = await readFile('clases/index.html', 'utf8');
-await mkdir('dist/clases', { recursive: true });
-await writeFile('dist/clases/index.html', directory.replaceAll('../public/media/', '../media/'));
+for (const route of ['clases', 'que-es-xdaw', 'historia']) {
+  const page = await readFile(`${route}/index.html`, 'utf8');
+  await mkdir(`dist/${route}`, { recursive: true });
+  await writeFile(`dist/${route}/index.html`, page.replaceAll('../public/media/', '../media/'));
+}
 
 // Static-host fallbacks keep the future public routes navigable until their
 // dedicated experiences are implemented.
