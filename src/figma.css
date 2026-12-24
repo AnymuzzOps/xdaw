@@ -281,11 +281,7 @@ a.button[href^="mailto:"]:after,.text-link:after { content:"";display:inline-blo
 
 /* Encuadres de las fotografías oficiales */
 .hero-poster .hero-media { object-position:50% 52%; }
-.world-card-media picture,.org-media picture { display:block;height:100%; }
-.world-card-media picture img { transition:transform .3s ease; }
-@media (prefers-reduced-motion:no-preference) and (hover:hover) {
-  .world-card:hover picture img { transform:scale(1.03); }
-}
+.org-media picture { display:block;height:100%; }
 .editorial-intro picture img,.training-intro > img { display:block;height:auto;aspect-ratio:1.5; }
 .editorial .creator { display:grid;grid-template-columns:1fr min(38vw,460px);align-items:center;gap:24px 5%;max-width:1200px; }
 .editorial .creator h1 { font-size:min(9vw,144px); }
@@ -316,8 +312,7 @@ a.button[href^="mailto:"]:after,.text-link:after { content:"";display:inline-blo
   .org-media img { object-position:50% 78%; }
 }
 @media(min-width:761px) {
-  .world-exotic .world-card-media { background:#0b0b13; }
-  .world-exotic .world-card-media img { width:62%;margin-left:auto;display:block;object-position:50% 5%; }
+  .world-exotic .world-card-media img { object-position:50% 5%; }
   .world-exotic .world-card-copy { max-width:42%; }
   .world-exotic .world-card-media::after { background:linear-gradient(90deg,#0b0b13 38%,transparent 55%); }
 }
