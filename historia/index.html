@@ -22,82 +22,65 @@
   <meta name="twitter:description" content="De la inspiración en Hawái en 2021 al desarrollo de XDAW en Chile. Conoce la historia de su creador, Klaudio Reies." />
   <meta name="twitter:image" content="https://anymuzzops.github.io/xdaw/public/media/xdaw/60-425A8611.webp" />
   <meta name="twitter:image:alt" content="Retrato de estudio de dos personas vestidas de negro sobre fondo oscuro" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../src/styles.css?v=logo2" />
-  <link rel="stylesheet" href="../src/footer.css?v=logo2">
-  <link rel="stylesheet" href="../src/art.css?v=formacion">
-  <link rel="stylesheet" href="../src/figma.css?v=encuadres">
+  <link rel="stylesheet" href="../src/editorial.css">
 </head>
-<body data-brand-logo-src="../public/media/brand/xdaw-logo.webp?v=60ee13c">
+<body class="historia">
   <a class="skip" href="#contenido">Ir al contenido</a>
-  <header class="site-header" id="header">
-    <div class="header-inner">
-    <a class="logo has-brand-logo" data-brand-logo href="../" aria-label="XDAW, inicio"><img class="brand-logo-image" src="../public/media/brand/xdaw-logo.webp?v=60ee13c" alt="" width="1636" height="336" decoding="async"></a>
-    <button class="menu-toggle" aria-expanded="false" aria-controls="nav"><span aria-hidden="true"></span><span aria-hidden="true"></span><span class="sr-only">Abrir menú</span></button>
-    <nav id="nav" aria-label="Navegación principal">
-      <a href="../#inicio">Inicio</a>
-      <a href="../que-es-xdaw/">Qué es XDAW</a>
-      <a href="../#mundos">Mundos</a>
+  <header id="header">
+    <a class="logo" href="../" aria-label="XDAW, inicio"><img src="../public/media/brand/xdaw-logo.webp?v=60ee13c" width="1636" height="336" alt="XDAW"></a>
+    <nav aria-label="Navegación principal">
+      <a href="../">Inicio</a>
+      <a href="../que-es-xdaw/">El método</a>
       <a href="../#experiencias">Experiencias</a>
       <a href="../#organizaciones">Organizaciones</a>
       <a href="../historia/" aria-current="page">Historia</a>
       <a href="../instructores/">Instructores</a>
     </nav>
-    <a class="button header-cta" href="../clases/">Encuentra tu clase</a>
-    </div>
-    <nav class="quick-nav" aria-label="Accesos rápidos">
-      <a href="../que-es-xdaw/#metodo">El método</a>
-      <a href="../#experiencias">Experiencias</a>
-      <a href="../instructores/">Instructores</a>
-    </nav>
+    <a class="action" href="../clases/">Encuentra tu clase</a>
   </header>
-
-  <main id="contenido" class="editorial" tabindex="-1">
-    <div class="wrap"><a class="return-link" href="../">← Volver al inicio</a></div>
-    <header class="creator wrap">
-      <div>
-        <h1><small>La historia de</small> Klaudio <span>Reies</span></h1>
-        <p>Bailarín y entrenador, Klaudio Reies es el fundador y director creativo de XDAW®.</p>
+  <main id="contenido" tabindex="-1">
+    <div class="intro">
+      <div class="crumb"><a href="../">← Volver al inicio</a><span class="label">XDAW / Historia</span></div>
+      <div class="portrait">
+        <div>
+          <p class="label">La historia de</p>
+          <h1>Klaudio <span>Reies</span></h1>
+          <p>Bailarín y entrenador, Klaudio Reies es el fundador y director creativo de XDAW®.</p>
+        </div>
+        <img src="../public/media/xdaw/60-425A8611.webp" alt="Retrato de estudio de dos personas vestidas de negro sobre fondo oscuro">
       </div>
-      <img src="../public/media/xdaw/60-425A8611.webp" width="1100" height="1649" alt="Retrato de estudio de dos personas vestidas de negro sobre fondo oscuro" decoding="async">
-    </header>
-
-    <section class="places wrap" aria-label="El origen de XDAW">
-      <article>
-        <h2>Hawái</h2>
-        <p>En <time datetime="2021">2021</time>, Klaudio viajó a Hawái. En un momento de introspección, imaginó cómo reunir en una misma clase la libertad de bailar, el esfuerzo físico y la expresión de las emociones.</p>
-      </article>
-      <article>
-        <h2>Chile</h2>
-        <p>En Chile, Klaudio desarrolló esa idea y le dio forma a Exotic Dance Workout. Su experiencia como bailarín lo llevó a dar a la presencia escénica un lugar central en cada clase.</p>
-      </article>
+    </div>
+    <section class="paper origins">
+      <p class="label">01 / Los orígenes</p>
+      <h2>De Hawái a Chile</h2>
+      <div class="columns">
+        <article>
+          <h3><span class="label">01</span> Hawái · 2021</h3>
+          <p>En 2021, Klaudio viajó a Hawái. En un momento de introspección, imaginó cómo reunir en una misma clase la libertad de bailar, el esfuerzo físico y la expresión de las emociones.</p>
+        </article>
+        <article>
+          <h3><span class="label">02</span> Chile</h3>
+          <p>En Chile, Klaudio desarrolló la idea y le dio forma a Exotic Dance Workout. Su experiencia como bailarín dio a la presencia escénica un lugar en el método.</p>
+        </article>
+      </div>
     </section>
-
-    <section class="vision wrap">
-      <h2>La visión de Klaudio</h2>
+    <section class="vision">
+      <h2 class="label">02 / La visión de Klaudio</h2>
       <p>Que cada persona, incluso en su primera clase, pueda sentirse protagonista de la coreografía.</p>
     </section>
-
     <section class="closing">
-      <div>
-        <h2>Descubre XDAW</h2>
-        <div class="closing-links">
-          <a class="button secondary-button" href="../que-es-xdaw/">Conoce el método</a>
-          <a class="button" href="../clases/">Encuentra tu clase</a>
-        </div>
-      </div>
+      <h2>Descubre XDAW</h2>
+      <div class="actions"><a href="../que-es-xdaw/">Conoce el método</a><a class="action" href="../clases/">Encuentra tu clase</a></div>
     </section>
   </main>
-
-  <footer class="universal-footer" data-brand="xdaw">
-  <div class="uf-inner">
-    <div class="uf-top"><a class="uf-logo" href="../" aria-label="XDAW, inicio"><img class="brand-logo-image" src="../public/media/brand/xdaw-logo.webp?v=60ee13c" alt="" width="1636" height="336" decoding="async" loading="lazy"></a><p class="uf-description">Exotic Dance Workout</p><a class="uf-cross" href="../instructores/">Ser instructor<svg class="uf-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
-    <nav class="uf-navigation" aria-label="Navegación de pie de página"><section class="uf-group"><h2>Explora</h2><ul><li><a href="../#experiencias">Experiencias</a></li><li><a href="../#mundos">Mundos</a></li><li><a href="../que-es-xdaw/#metodo">Método</a></li><li><a href="../#kids">Kids</a></li></ul></section><section class="uf-group"><h2>Conecta</h2><ul><li><a href="../clases/">Clases</a></li><li><a href="../#eventos">Eventos</a></li><li><a href="../#contacto">Contacto</a></li></ul></section><section class="uf-group"><h2>Más XDAW</h2><ul><li><a href="mailto:contacto@xdaw.cl">Escríbenos</a></li><li><a href="../#organizaciones">Organizaciones</a></li></ul></section></nav>
-    <div class="uf-bottom"><p>© 2026 XDAW. Todos los derechos reservados.</p><nav aria-label="Información legal"><a href="mailto:contacto@xdaw.cl">Consultas legales</a></nav></div>
-  </div>
-</footer>
-  <script type="module" src="../src/main.js?v=scroll-position-1"></script>
+  <footer>
+    <div class="brand-row"><a class="logo" href="../" aria-label="XDAW, inicio"><img src="../public/media/brand/xdaw-logo.webp?v=60ee13c" width="1636" height="336" alt="XDAW"></a><a href="../instructores/">Ser instructor ↗</a></div>
+    <nav aria-label="Pie de página">
+      <div><b>Explora</b><a href="../que-es-xdaw/#metodo">El método</a><a href="../#mundos">Mundos</a><a href="../#experiencias">Experiencias</a><a href="../#kids">Kids</a></div>
+      <div><b>Conecta</b><a href="../clases/">Clases</a><a href="../#eventos">Eventos</a><a href="../#contacto">Contacto</a></div>
+      <div><b>Más XDAW</b><a href="../historia/">Historia</a><a href="../#organizaciones">Organizaciones</a></div>
+    </nav>
+    <div class="legal"><p>© 2026 XDAW · Exotic Dance Workout</p><a href="mailto:contacto@xdaw.cl">Consultas legales</a></div>
+  </footer>
 </body>
 </html>
