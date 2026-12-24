@@ -170,7 +170,6 @@ a.button[href^="mailto:"]:after,.text-link:after { content:"";display:inline-blo
 .editorial-end { background:var(--surface);width:100%;padding-inline:var(--edge); }
 #directory-title { font-size:clamp(40px,6.5vw,112px); }
 .directory .directory-links { border-bottom:1px solid var(--line);padding-bottom:20px; }
-.directory .schedule-filters { background:var(--surface);padding:18px;border-radius:0; }
 .directory :is(input,select,button,.button,#class-search) { border-radius:3px; }
 @media(min-width:1024px) and (max-width:1200px) {
   .site-header #nav { gap:10px; }
