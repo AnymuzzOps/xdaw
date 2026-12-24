@@ -77,8 +77,20 @@
 .profile-content > div { width:100%; }
 .profile-content .schedule-list article { background:var(--black); padding:16px; }
 @media (max-width:960px) {
-  .schedule-filters { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-  .schedule-filters button { justify-self:start; }
+  #agenda .schedule-filters {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px; padding:clamp(8px,3vw,18px);
+  }
+  .schedule-filters label { display:grid; grid-template-columns:minmax(0,1fr); gap:8px; }
+  .schedule-filters input, .schedule-filters select {
+    max-width:100%; margin-top:0; padding-inline:clamp(6px,2vw,14px);
+  }
+  .schedule-filters input[type="date"] {
+    padding-inline:4px; font-size:clamp(13px,4vw,16px);
+  }
+  .schedule-filters input[type="date"]::-webkit-datetime-edit { min-width:0; padding:0; }
+  .schedule-filters input[type="date"]::-webkit-date-and-time-value { text-align:left; }
+  .schedule-filters button { grid-column:1/-1; justify-self:start; }
 }
 
 #reservation {
@@ -131,7 +143,6 @@
   #schedule .schedule-meta { border:0; padding:0; }
 }
 @media (max-width:420px) {
-  .schedule-filters { grid-template-columns:minmax(0,1fr); }
   .schedule-list article { padding:16px; }
   .class-actions button { min-width:110px; }
 }
