@@ -78,7 +78,6 @@ main > section { padding-block:38px; }
 .columns,.photos,.portrait,.vision,.method,.floor,.base,.faq { display:grid; }
 .columns { grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; margin-top:24px; }
 .columns article { border-top:1px solid var(--line); }
-.columns h3 { display:flex; align-items:center; gap:10px; }
 .closing { background:var(--orange); color:var(--ink); padding-block:28px; gap:24px; font-size:15px; }
 .closing p { margin-top:5px; }
 .closing .action { background:var(--ink); color:var(--cream); }
