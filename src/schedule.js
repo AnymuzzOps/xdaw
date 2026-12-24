@@ -1,10 +1,17 @@
 import { readPublicData } from './public-data.js';
 import { setupMap } from './class-map.js?v=agenda2';
-import { openReservation, syncReservation } from './reservation.js?v=4e1';
+import { openReservation, syncReservation } from './reservation.js?v=agenda3';
 
 const endpoint = 'https://portal-xdaw.vercel.app/api/clases';
 const timeZone = 'America/Santiago';
-const dayKey = new Intl.DateTimeFormat('sv-SE', { timeZone, dateStyle: 'short' });
+const calendar = new Intl.DateTimeFormat('en-US', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' });
+
+// Match the date input's ISO value regardless of browser locale or device time zone.
+function dayKey(date) {
+  const parts = Object.fromEntries(calendar.formatToParts(date).map(part => [part.type, part.value]));
+  return [parts.year, parts.month, parts.day].join('-');
+}
+
 const dayLabel = new Intl.DateTimeFormat('es-CL', { timeZone, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
 const clock = new Intl.DateTimeFormat('es-CL', { timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
 const pesos = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP' });
@@ -35,7 +42,7 @@ function classCard(row, showProfile) {
     info.append(teacher);
   }
 
-  const nextDay = dayKey.format(start) !== dayKey.format(end) ? ' (+1 día)' : '';
+  const nextDay = dayKey(start) !== dayKey(end) ? ' (+1 día)' : '';
   const hours = clock.format(start) + ' – ' + clock.format(end) + nextDay;
   const place = row.modality === 'online' ? 'Online' : 'Presencial · ' + row.location;
   const duration = row.duration_minutes + ' min';
@@ -107,15 +114,15 @@ export function mountSchedule(root, { profile, signal, filters, showProfile }) {
       (!mode || row.modality === mode) &&
       fold(row.instructor_name).includes(teacher) &&
       fold(row.location + ' ' + row.modality).includes(place) &&
-      (!day || dayKey.format(new Date(row.starts_at)) === day)
+      (!day || dayKey(new Date(row.starts_at)) === day)
     );
     status.textContent = !rows.length ? 'Aún no hay clases programadas. Vuelve a consultar más adelante.'
       : !matches.length ? 'No encontramos clases con esos filtros. Prueba otra fecha o limpia los filtros.'
       : matches.length === 1 ? '1 clase' : matches.length + ' clases';
-    updateMap?.(matches);
     status.classList.toggle('empty-schedule', !matches.length);
     list.replaceChildren(...matches.slice(0, limit).map(row => classCard(row, showProfile)));
     more.hidden = matches.length <= limit;
+    updateMap?.(matches);
   }
 
   async function refresh() {
@@ -168,7 +175,7 @@ export function mountSchedule(root, { profile, signal, filters, showProfile }) {
   filters?.addEventListener('input', filter);
   // A native reset finishes restoring the controls after the event handlers.
   filters?.addEventListener('reset', () => requestAnimationFrame(filter));
-  filters?.addEventListener('submit', event => event.preventDefault());
+  filters?.addEventListener('submit', event => { event.preventDefault(); filter(); });
   more.onclick = () => { limit += 6; render(); };
   retry.onclick = refresh;
   document.addEventListener('reservation-refresh', refresh, { signal });

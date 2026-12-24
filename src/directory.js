@@ -1,5 +1,5 @@
 import { readPublicData } from './public-data.js';
-import { mountSchedule } from './schedule.js?v=agenda2';
+import { mountSchedule } from './schedule.js?v=agenda3';
 
 const endpoint = 'https://portal-xdaw.vercel.app/api/directorio';
 const search = document.querySelector('#class-search');

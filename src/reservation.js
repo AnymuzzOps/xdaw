@@ -102,11 +102,13 @@ form.onsubmit = async event => {
   sending = true;
   updateControls();
   message.textContent = 'Enviando tu solicitud…';
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 20000);
   try {
     const response = await fetch('https://portal-xdaw.vercel.app/api/reservas', {
       method: 'POST', credentials: 'omit', cache: 'no-store',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload), signal: AbortSignal.timeout(20000)
+      body: JSON.stringify(payload), signal: controller.signal
     });
     if (response.status === 201) {
       const receipt = await response.json();
@@ -131,6 +133,7 @@ form.onsubmit = async event => {
   } catch {
     message.textContent = 'No pudimos verificar el envío. Consulta con el instructor antes de volver a solicitar la reserva.';
   } finally {
+    clearTimeout(timer);
     sending = false;
     updateControls();
     if (form.hidden) { close.focus(); dialog.scrollTop = 0; }
