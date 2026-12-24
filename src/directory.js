@@ -1,4 +1,5 @@
-import { mountSchedule } from './schedule.js?v=4e2a';
+import { readPublicData } from './public-data.js';
+import { mountSchedule } from './schedule.js?v=agenda2';
 
 const endpoint = 'https://portal-xdaw.vercel.app/api/directorio';
 const search = document.querySelector('#class-search');
@@ -46,14 +47,8 @@ function summary(person) {
     element('span', location || 'Ubicación sin indicar'), element('span', person.specialties || '')];
 }
 
-async function read(path = '', signal) {
-  const response = await fetch(endpoint + path, {
-    credentials: 'omit', cache: 'no-store',
-    signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(15000)]) : AbortSignal.timeout(15000)
-  });
-  if (path && response.status === 404) return null;
-  if (!response.ok) throw new Error('Directorio no disponible');
-  return response.json();
+function read(path = '', signal) {
+  return readPublicData(endpoint + path, signal, Boolean(path));
 }
 
 function valid(person) {

@@ -61,6 +61,9 @@ export function setupMap(makeCard) {
       const L = await loadLeaflet();
       if (token !== revision) return;
       canvas.hidden = false;
+      // Measure only after the panel is visible, even on a rapid close/reopen.
+      await new Promise(requestAnimationFrame);
+      if (token !== revision) return;
       map = L.map(canvas, { scrollWheelZoom: false, maxZoom: 19 });
       const bounds = L.latLngBounds([]);
       const icon = L.divIcon({ className: 'class-pin', iconSize: [36, 36], iconAnchor: [18, 33], popupAnchor: [0, -30] });
@@ -79,6 +82,7 @@ export function setupMap(makeCard) {
           return cards;
         }, { maxWidth: Math.min(310, canvas.clientWidth - 56), maxHeight: Math.floor(canvas.clientHeight * .58) });
       }
+      map.invalidateSize({ pan: false });
       map.fitBounds(bounds, { padding: [36, 36], maxZoom: 16 });
       status.textContent = 'Selecciona un marcador para ver las clases. Solo se muestran ubicaciones verificadas.';
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -96,11 +100,16 @@ export function setupMap(makeCard) {
     }
   }
 
-  toggle.onclick = () => {
-    panel.hidden = !panel.hidden;
+  function setOpen(open) {
+    panel.hidden = !open;
     toggle.setAttribute('aria-expanded', String(!panel.hidden));
     toggle.textContent = panel.hidden ? 'Explorar mapa' : 'Cerrar mapa';
     draw();
-  };
+    if (open) panel.scrollIntoView({ block: 'start' });
+  }
+  toggle.onclick = () => setOpen(panel.hidden);
+  document.querySelector('.directory-links a[href="#agenda"]').addEventListener('click', () => {
+    if (!panel.hidden) setOpen(false);
+  });
   return rows => { matches = rows; draw(); };
 }

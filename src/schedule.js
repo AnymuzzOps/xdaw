@@ -1,4 +1,5 @@
-import { setupMap } from './class-map.js?v=4e2a';
+import { readPublicData } from './public-data.js';
+import { setupMap } from './class-map.js?v=agenda2';
 import { openReservation, syncReservation } from './reservation.js?v=4e1';
 
 const endpoint = 'https://portal-xdaw.vercel.app/api/clases';
@@ -121,20 +122,17 @@ export function mountSchedule(root, { profile, signal, filters, showProfile }) {
     if (loading || signal?.aborted) return;
     loading = true;
     retry.hidden = true;
-    if (!ready) status.textContent = 'Cargando clases…';
+    if (!ready) {
+      status.textContent = 'Cargando clases…';
+      updateMap?.(undefined);
+    }
     const result = new Map();
     try {
       for (let offset = 0; ; offset += 100) {
         const url = new URL(endpoint);
         if (profile) url.searchParams.set('public_id', profile);
         if (offset) url.searchParams.set('offset', offset);
-        const timeout = AbortSignal.timeout(15000);
-        const response = await fetch(url, {
-          credentials: 'omit', cache: 'no-store',
-          signal: signal ? AbortSignal.any([signal, timeout]) : timeout
-        });
-        if (!response.ok) throw new Error('Servicio no disponible');
-        const page = await response.json();
+        const page = await readPublicData(url, signal);
         if (!Array.isArray(page)) throw new Error('Respuesta inválida');
         const previous = result.size;
         for (const row of page) {
@@ -168,7 +166,8 @@ export function mountSchedule(root, { profile, signal, filters, showProfile }) {
     render();
   }
   filters?.addEventListener('input', filter);
-  filters?.addEventListener('reset', () => queueMicrotask(filter));
+  // A native reset finishes restoring the controls after the event handlers.
+  filters?.addEventListener('reset', () => requestAnimationFrame(filter));
   filters?.addEventListener('submit', event => event.preventDefault());
   more.onclick = () => { limit += 6; render(); };
   retry.onclick = refresh;
